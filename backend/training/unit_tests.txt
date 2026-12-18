@@ -1,0 +1,11 @@
+test_alarm_gate (tests.test_pipeline.PipelineTests.test_alarm_gate) ... ok
+test_far_echo_and_null (tests.test_pipeline.PipelineTests.test_far_echo_and_null) ... ok
+test_no_fabricated_imu (tests.test_pipeline.PipelineTests.test_no_fabricated_imu) ... ok
+test_no_future_frames_or_labels_in_features (tests.test_pipeline.PipelineTests.test_no_future_frames_or_labels_in_features) ... ok
+test_rag_category (tests.test_pipeline.PipelineTests.test_rag_category) ... ok
+test_sideways_baseline_and_bias (tests.test_pipeline.PipelineTests.test_sideways_baseline_and_bias) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.006s
+
+OK

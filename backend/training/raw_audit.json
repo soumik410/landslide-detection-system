@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "train": {
+      "sessions": 26,
+      "frames": 14160,
+      "distance_null": 283,
+      "distance_over_150": 211
+    },
+    "test": {
+      "sessions": 12,
+      "frames": 6600,
+      "distance_null": 151,
+      "distance_over_150": 90
+    }
+  },
+  "unique_file_hashes": 38,
+  "unique_session_names": 38,
+  "synthetic_only": true
+}

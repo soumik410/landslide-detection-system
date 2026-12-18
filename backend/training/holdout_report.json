@@ -1,0 +1,109 @@
+{
+  "model": "random_forest",
+  "synthetic_only": true,
+  "train_sessions": 26,
+  "test_sessions": 12,
+  "test_rows": 6354,
+  "accuracy": 0.9981114258734656,
+  "precision": 0.9944186046511628,
+  "recall": 0.9944186046511628,
+  "f1": 0.9944186046511628,
+  "roc_auc": 0.9999242280734989,
+  "confusion_matrix": {
+    "tn": 5273,
+    "fp": 6,
+    "fn": 6,
+    "tp": 1069
+  },
+  "safe_sessions_with_alarm": 0,
+  "hazard_sessions_missed": 0,
+  "mean_first_alarm_lead_s": -1.3333333333333333,
+  "min_lead_s": -3.5,
+  "max_lead_s": -0.5,
+  "sessions": [
+    {
+      "session": "DEMO_test_disp_after_soak_01",
+      "hazard_from_s": 211.5,
+      "first_alarm_s": 214.0,
+      "lead_s": -2.5,
+      "alarm_at_or_after_onset": true
+    },
+    {
+      "session": "DEMO_test_failure_ramp_01",
+      "hazard_from_s": 258.5,
+      "first_alarm_s": 259.0,
+      "lead_s": -0.5,
+      "alarm_at_or_after_onset": true
+    },
+    {
+      "session": "DEMO_test_failure_ramp_02",
+      "hazard_from_s": 256.0,
+      "first_alarm_s": 256.5,
+      "lead_s": -0.5,
+      "alarm_at_or_after_onset": true
+    },
+    {
+      "session": "DEMO_test_handling_noise_01",
+      "hazard_from_s": null,
+      "first_alarm_s": null,
+      "lead_s": null,
+      "alarm_at_or_after_onset": false
+    },
+    {
+      "session": "DEMO_test_handling_noise_02",
+      "hazard_from_s": null,
+      "first_alarm_s": null,
+      "lead_s": null,
+      "alarm_at_or_after_onset": false
+    },
+    {
+      "session": "DEMO_test_light_rain_01",
+      "hazard_from_s": null,
+      "first_alarm_s": null,
+      "lead_s": null,
+      "alarm_at_or_after_onset": false
+    },
+    {
+      "session": "DEMO_test_rain_on_saturated_01",
+      "hazard_from_s": 190.5,
+      "first_alarm_s": 191.0,
+      "lead_s": -0.5,
+      "alarm_at_or_after_onset": true
+    },
+    {
+      "session": "DEMO_test_rain_on_saturated_02",
+      "hazard_from_s": 190.0,
+      "first_alarm_s": 190.5,
+      "lead_s": -0.5,
+      "alarm_at_or_after_onset": true
+    },
+    {
+      "session": "DEMO_test_rest_dry_01",
+      "hazard_from_s": null,
+      "first_alarm_s": null,
+      "lead_s": null,
+      "alarm_at_or_after_onset": false
+    },
+    {
+      "session": "DEMO_test_saturated_still_01",
+      "hazard_from_s": null,
+      "first_alarm_s": null,
+      "lead_s": null,
+      "alarm_at_or_after_onset": false
+    },
+    {
+      "session": "DEMO_test_tilt_after_soak_01",
+      "hazard_from_s": 216.0,
+      "first_alarm_s": 219.5,
+      "lead_s": -3.5,
+      "alarm_at_or_after_onset": true
+    },
+    {
+      "session": "DEMO_test_wet_stable_01",
+      "hazard_from_s": null,
+      "first_alarm_s": null,
+      "lead_s": null,
+      "alarm_at_or_after_onset": false
+    }
+  ]
+}

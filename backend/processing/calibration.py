@@ -4,11 +4,11 @@ def calibrate_moisture(raw: int) -> float:
     return round((raw / 1023.0) * 100.0, 2)  # -> 0-100%
 
 
-# Rain sensor: raw ADC 1023 (dry) - 0 (fully wet) typically; invert and scale to a rough mm/hr proxy
+# Arduino contract: higher ADC = wetter; 0–40 wetness proxy (not mm/hr)
 def calibrate_rain(raw: int) -> float:
     raw = max(0, min(1023, raw))
-    wetness = (1023 - raw) / 1023.0
-    return round(wetness * 40.0, 2)  # -> 0-40 mm/hr proxy scale
+    wetness = raw / 1023.0
+    return round(wetness * 40.0, 2)  # -> 0-40 wetness proxy scale
 
 
 # Ultrasonic (HC-SR04-style): already arrives as cm from the board's own pulse-timing math

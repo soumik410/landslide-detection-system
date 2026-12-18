@@ -1,17 +1,5 @@
-from agents.llm_client import call_llm
-from rag.retriever import retrieve_context_text
+from rag.retriever import retrieve
 
-SYSTEM_PROMPT = (
-    "You are a reference-grounded assistant. Answer the question using ONLY the "
-    "provided context. If the context does not contain enough information, say so "
-    "plainly rather than guessing. Keep the answer to 2-3 sentences."
-)
-
-
-def run(query: str, category: str = None, top_k: int = 3) -> str:
-    context = retrieve_context_text(query, top_k=top_k, category=category)
-    prompt = f"Context:\n{context}\n\nQuestion: {query}"
-    try:
-        return call_llm(SYSTEM_PROMPT, prompt)
-    except Exception as e:
-        return f"[rag_agent unavailable: {e}]"
+def run(query,category=None,top_k=2):
+    hits=retrieve(query,top_k,category)
+    return {'text':' '.join(f"[{h['source']}#{h['chunk_id']}] {h['text']}" for h in hits) or 'No matching local evidence; do not infer a real event.', 'sources':hits}

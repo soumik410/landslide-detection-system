@@ -1,0 +1,74 @@
+[
+  {
+    "source": "geology_usgs_hydrology",
+    "chunk_id": 0,
+    "category": "geology",
+    "title": "USGS — Real-Time Monitoring for Potential Landslides",
+    "source_url": "https://www.usgs.gov/programs/landslide-hazards/science/real-time-monitoring-potential-landslides",
+    "evidence_type": "agency_science_summary",
+    "text": "USGS hillslope monitoring shows that seasonal soil water content and subsurface water pressure help characterize conditions favorable to sliding. Rainfall or moisture alone gives an incomplete picture; water suction or pressure adds information about slope stability. A resistive Arduino wetness sensor is not a measurement of volumetric water content or pore pressure. No field threshold follows from its ADC output. Reference: https://www.usgs.gov/programs/landslide-hazards/science/real-time-monitoring-potential-landslides"
+  },
+  {
+    "source": "geology_usgs_rainfall",
+    "chunk_id": 0,
+    "category": "geology",
+    "title": "USGS — Overview of Rainfall-Induced Landslides",
+    "source_url": "https://www.usgs.gov/programs/landslide-hazards/science/overview-rainfall-induced-landslides",
+    "evidence_type": "agency_science_summary",
+    "text": "Field studies investigate the relationship between rainfall intensity, soil moisture, pore-water pressure and landslide timing to improve warning criteria. Rain-pad wetness is not rainfall intensity in millimeters per hour. The prototype cannot infer a site-specific rainfall threshold without calibrated instruments and local observations. Reference: https://www.usgs.gov/programs/landslide-hazards/science/overview-rainfall-induced-landslides"
+  },
+  {
+    "source": "geology_nps_movement",
+    "chunk_id": 0,
+    "category": "geology",
+    "title": "National Park Service — Monitoring Slope Movements",
+    "source_url": "https://www.nps.gov/articles/monitoring-slope-movements.htm",
+    "evidence_type": "agency_technical_summary",
+    "text": "Movement monitoring can help identify changes in a slope. Slowly moving landslides and rapid failures offer very different opportunities for advance warning. Rain or snowmelt can contribute to slope movement. A local IMU tilt, gyro residual or ultrasonic distance change can be affected by mounting, handling or target movement; it does not identify the cause of movement or prove that a natural slope is failing. Reference: https://www.nps.gov/articles/monitoring-slope-movements.htm"
+  },
+  {
+    "source": "geology_gaolan_2025",
+    "chunk_id": 0,
+    "category": "geology",
+    "title": "Gaolan Mountain multi-sensor monitoring dataset (2025)",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12361622/",
+    "evidence_type": "peer_reviewed_field_data_description",
+    "text": "A monitoring network deployed in 2019 at Gaolan Mountain, Lanzhou, China, collects meteorological, hydrological and geophysical observations on loess slopes, including rainfall, moisture, pore pressure, acceleration and displacement. It provides a measured field-data reference for multi-sensor research, not calibration for the Arduino or proof of its prediction accuracy. Dataset DOI: 10.5281/zenodo.15180387. Reference: https://pmc.ncbi.nlm.nih.gov/articles/PMC12361622/"
+  },
+  {
+    "source": "geology_lisa_2025",
+    "chunk_id": 0,
+    "category": "geology",
+    "title": "Landslide Investigation and Simulation Archive (LISA), 2025",
+    "source_url": "https://www.nature.com/articles/s41597-025-05948-z",
+    "evidence_type": "peer_reviewed_physical_lab_data_description",
+    "text": "LISA documents 57 physical downsized soil-slope experiments at Politecnico di Milano, with recorded experimental conditions and instrument measurements. The experiments allow comparisons across water supply, slope geometry and failure behavior. They are physical laboratory observations rather than computer-generated captures; laboratory results cannot be directly treated as thresholds for natural slopes. Dataset DOI: 10.7910/DVN/0H4AVF. Reference: https://www.nature.com/articles/s41597-025-05948-z"
+  },
+  {
+    "source": "historical_cleveland_corral",
+    "chunk_id": 0,
+    "category": "historical",
+    "title": "USGS — Cleveland Corral landslide monitoring, California",
+    "source_url": "https://www.usgs.gov/data/landslide-monitoring-data-cleveland-corral-landslide-near-us-highway-50-el-dorado-county",
+    "evidence_type": "measured_field_case",
+    "text": "Cleveland Corral, California, was monitored from 1997 to 2018 with piezometers, extensometers, soil water-content sensors and a precipitation gauge. The published field data include 15-minute and daily observations of water pressure, displacement, moisture and precipitation. This is a historical monitoring case, not a matching event identified by current Arduino readings or a source of transferable thresholds. Reference: https://www.usgs.gov/data/landslide-monitoring-data-cleveland-corral-landslide-near-us-highway-50-el-dorado-county"
+  },
+  {
+    "source": "historical_oso_2014",
+    "chunk_id": 0,
+    "category": "historical",
+    "title": "USGS — Hydroclimatic conditions preceding the March 2014 Oso landslide",
+    "source_url": "https://www.usgs.gov/publications/hydroclimatic-conditions-preceding-march-2014-oso-landslide",
+    "evidence_type": "published_historical_case",
+    "text": "The Oso landslide occurred in Washington, USA, on March 22, 2014. A published hydroclimatic study reconstructed unusually high antecedent soil moisture before the failure. This illustrates the relevance of prior wet conditions, not that rain-pad wetness, tilt or displacement observed in the prototype implies the same mechanism or event. Reference: https://www.usgs.gov/publications/hydroclimatic-conditions-preceding-march-2014-oso-landslide"
+  },
+  {
+    "source": "historical_nasa_coolr",
+    "chunk_id": 0,
+    "category": "historical",
+    "title": "NASA — Cooperative Open Online Landslide Repository",
+    "source_url": "https://gpm.nasa.gov/applications/landslides/coolr",
+    "evidence_type": "official_inventory_description",
+    "text": "NASA COOLR brings together landslide reports and inventories, including the Global Landslide Catalog and rainfall-triggered landslide inventories. These records provide historical context and can guide future data collection. An inventory is not a synchronized stream of Arduino measurements; retrieving a catalog description does not identify a current event or establish a local probability. Reference: https://gpm.nasa.gov/applications/landslides/coolr"
+  }
+]

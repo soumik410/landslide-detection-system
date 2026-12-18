@@ -1,9 +1,9 @@
-fastapi==0.38.6
-uvicorn[standard]==0.30.6
+fastapi==0.128.2
+uvicorn>=0.30,<1
+pydantic-settings==2.14.1
+SQLAlchemy==2.0.50
+numpy==2.3.5
+scikit-learn==1.8.0
+joblib>=1.4,<2
 pyserial==3.5
-sentence-transformers==3.1.1
-numpy
-groq==0.11.0
-python-dotenv==1.0.1
-pydantic_settings==2.15.0
-sqlalchemy.orm==4.16.0
+httpx>=0.27,<1

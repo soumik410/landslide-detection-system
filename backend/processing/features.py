@@ -34,3 +34,8 @@ def build_feature_vector(moisture_hist, rain_hist, displacement_hist, tilt_hist,
         "vibration": vibration_hist[-1] if vibration_hist else 0.0,
         "vibration_stats": rolling_stats(vibration_hist),
     }
+# Ordered schema shared by training and inference. rain_mm_hr is a legacy 0–40 wetness proxy.
+MODEL_FEATURES = (
+    'moisture_pct', 'rain_mm_hr', 'displacement_cm', 'tilt_deg', 'vibration',
+    'moisture_roc', 'rain_roc', 'displacement_roc', 'vibration_std',
+)

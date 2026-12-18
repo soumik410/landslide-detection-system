@@ -1,47 +1,30 @@
-import os
-import pickle
-
-MODEL_PATH = os.path.join(os.path.dirname(__file__), "trained_model.pkl")
-
-# Hand-set feature weights (0-1 normalized contributions), used until a trained model exists
-DEFAULT_WEIGHTS = {
-    "moisture_pct": 0.20,
-    "rain_mm_hr": 0.20,
-    "displacement_cm": 0.25,
-    "tilt_deg": 0.20,
-    "vibration": 0.15,
-}
-
-# Rough normalization ceilings for each feature, so the weighted sum lands in 0-100
-NORMALIZATION = {
-    "moisture_pct": 100.0,
-    "rain_mm_hr": 40.0,
-    "displacement_cm": 10.0,
-    "tilt_deg": 15.0,
-    "vibration": 5.0,
-}
-
+"""Experimental classifier: live inference allowed; field accuracy unknown."""
+import logging
+from pathlib import Path
+from config.settings import settings
+from processing.features import MODEL_FEATURES
+from processing.pipeline import SCHEMA_VERSION
 
 class RiskModel:
     def __init__(self):
-        self._sklearn_model = self._try_load_trained_model()
+        self.model=None
+        self.name='illustrative_rules_only'
+        if not settings.ENABLE_DEMO_MODEL:
+            return
+        try:
+            import joblib, sklearn
+            path=Path(__file__).with_name('trained_model_DEMO.joblib')
+            a=joblib.load(path) # only load the locally generated trusted artifact
+            if a['schema']!=SCHEMA_VERSION or a['features']!=list(MODEL_FEATURES) or not a['demo'] or a['sklearn_version']!=sklearn.__version__:
+                raise ValueError('Artifact/schema/version mismatch; retrain')
+            self.model=a['model']; self.name=a['name']+'_DEMO'
+        except Exception as exc:
+            if settings.source == 'hardware':
+                raise RuntimeError('Live Arduino ML could not load the existing classifier; check the artifact and installed scikit-learn version.') from exc
+            logging.warning('Demo model unavailable: %s',exc)
 
-    def _try_load_trained_model(self):
-        if os.path.exists(MODEL_PATH):
-            with open(MODEL_PATH, "rb") as f:
-                return pickle.load(f)
-        return None  # falls back to the weighted-sum heuristic below
+    def score(self,features):
+        if self.model is None: return None
+        return round(float(self.model.predict_proba([[features[k] for k in MODEL_FEATURES]])[0][list(self.model.classes_).index(1)])*100,4)
 
-    def score(self, features: dict) -> float:
-        if self._sklearn_model is not None:
-            x = [[features[k] for k in DEFAULT_WEIGHTS]]
-            return round(float(self._sklearn_model.predict_proba(x)[0][1]) * 100, 2)
-
-        total = 0.0
-        for feat, weight in DEFAULT_WEIGHTS.items():
-            normalized = min(1.0, max(0.0, features.get(feat, 0.0) / NORMALIZATION[feat]))
-            total += normalized * weight
-        return round(total * 100, 2)
-
-
-risk_model = RiskModel()
+risk_model=RiskModel()

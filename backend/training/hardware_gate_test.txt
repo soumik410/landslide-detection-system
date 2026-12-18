@@ -1,0 +1,1 @@
+PASS: hardware cannot load synthetic classifier

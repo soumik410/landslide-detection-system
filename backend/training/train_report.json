@@ -1,0 +1,60 @@
+{
+  "features": [
+    "moisture_pct",
+    "rain_mm_hr",
+    "displacement_cm",
+    "tilt_deg",
+    "vibration",
+    "moisture_roc",
+    "rain_roc",
+    "displacement_roc",
+    "vibration_std"
+  ],
+  "schema": "v2-wet-high-relative-imu-20x5",
+  "demo": true,
+  "sklearn_version": "1.8.0",
+  "name": "random_forest",
+  "train_sessions": [
+    "DEMO_train_disp_after_soak_01",
+    "DEMO_train_disp_after_soak_02",
+    "DEMO_train_disp_after_soak_03",
+    "DEMO_train_failure_ramp_01",
+    "DEMO_train_failure_ramp_02",
+    "DEMO_train_failure_ramp_03",
+    "DEMO_train_failure_ramp_04",
+    "DEMO_train_handling_noise_01",
+    "DEMO_train_handling_noise_02",
+    "DEMO_train_handling_noise_03",
+    "DEMO_train_light_rain_01",
+    "DEMO_train_light_rain_02",
+    "DEMO_train_light_rain_03",
+    "DEMO_train_rain_on_saturated_01",
+    "DEMO_train_rain_on_saturated_02",
+    "DEMO_train_rest_dry_01",
+    "DEMO_train_rest_dry_02",
+    "DEMO_train_rest_dry_03",
+    "DEMO_train_saturated_still_01",
+    "DEMO_train_saturated_still_02",
+    "DEMO_train_tilt_after_soak_01",
+    "DEMO_train_tilt_after_soak_02",
+    "DEMO_train_tilt_after_soak_03",
+    "DEMO_train_wet_stable_01",
+    "DEMO_train_wet_stable_02",
+    "DEMO_train_wet_stable_03"
+  ],
+  "cv": {
+    "random_forest": {
+      "precision": 0.989777,
+      "recall": 0.99341,
+      "f1": 0.991541
+    },
+    "logistic_regression": {
+      "precision": 0.507245,
+      "recall": 0.815648,
+      "f1": 0.595083
+    }
+  },
+  "train_rows": 13621,
+  "train_hazard_rows": 2036,
+  "artifact_sha256": "1c8f27d020a4eea0bb519061e06c1f5b835a8139ad8bd401464c8d3bde2e2db8"
+}

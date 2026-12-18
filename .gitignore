@@ -34,3 +34,35 @@ vector_store/
 .env
 .venv/
 venv/
+/backend/hardware_recordings/
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python environment and cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Installer backups
+*_backup_*/
+*.bak
+*.bak_*
+
+# Local databases and sensor recordings
+*.db
+*.sqlite
+*.sqlite3
+backend/captures/
+
+# Generated RAG assets
+backend/rag/semantic_model/
+backend/rag/scientific_vectors.npz
+
+# Local research PDF copies
+backend/knowledge_base/**/*.pdf
+
+backend/knowledge_base/pdf_chunks.json
